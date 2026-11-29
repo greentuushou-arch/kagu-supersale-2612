@@ -157,6 +157,7 @@ img{max-width:100%;height:auto;display:block}
 @media (prefers-reduced-motion:reduce){.sp{animation:none;opacity:.7}}
 
 /* ヒットアイテムランキング(パタパタ掲示板) */
+.rank-sec{border-top:1px solid var(--line);padding-top:44px;padding-bottom:44px}
 .bt{margin:30px auto 0;padding:16px 12px 12px;border-radius:10px;background:#161311;border:3px solid var(--gold);box-shadow:inset 0 0 0 3px #000,0 10px 30px #0008}
 .bt__head{display:inline-block;padding:6px 22px;border-radius:999px;background:var(--g-gold);color:#2a1d00;font-weight:700;font-size:20px;letter-spacing:.1em}
 .bt__rows{display:grid;gap:8px;margin-top:14px}
@@ -278,6 +279,13 @@ img{max-width:100%;height:auto;display:block}
     <div class="fks">{{FUKU}}</div>
   </section>
 
+  <section class="sec rank-sec" id="ranking">
+    <div class="bt" id="rank" style="margin-top:0">
+        <p class="bt__head">ヒットアイテムランキング</p>
+        <div class="bt__rows">{{RANK}}</div>
+      </div>
+  </section>
+
   <section class="sec deal-sec" id="deal">
     <span class="hd__pill">スーパーSALE超目玉商品</span>
     <h2 class="hd__t"><span class="nw">なくなり次第</span><span class="nw">終了の半額</span></h2>
@@ -305,10 +313,6 @@ img{max-width:100%;height:auto;display:block}
       <span class="hd__pill">コレ売れてます!</span>
       <h2 class="hits__t gold"><span class="nw">今年の</span><span class="nw">ヒットアイテム</span></h2>
       <p class="hd__lead">家具のソムリエで今年よく売れた、くらしの道具と家電</p>
-      <div class="bt" id="rank">
-        <p class="bt__head">ヒットアイテムランキング</p>
-        <div class="bt__rows">{{RANK}}</div>
-      </div>
       {{HITS}}
       <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。「ティファール」売場の商品の価格は商品ページでご確認ください。</p>
     </div>

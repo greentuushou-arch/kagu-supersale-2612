@@ -88,5 +88,5 @@ RANK = [
     dict(id="ymj-01447", name="山崎実業 ウォール折り畳み物干し竿ホルダー タワー 2個組", price=6820),
     dict(id="cado-031", name="cado ふとん乾燥機 FOEHN 002", price=19800),
     dict(id="ymj-01573", name="山崎実業 ウォールプリントスチールパネル タワー L", price=3850),
-    dict(id="ymj-01650", name="山崎実業 折り畳み室内物干し タワー 2連", price=16500),
+    dict(id="t-fal-156", name="ティファール インジニオ・ネオ IHルージュ・アンリミテッド セット9", price=16700),
 ]
