@@ -1,0 +1,5 @@
+raw/
+raw2/
+*.txt
+sp-check.html
+__pycache__/

@@ -1,0 +1,101 @@
+"""data.py と template.html から index.html を作る。 python -I build.py"""
+import html
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import data as D  # noqa: E402
+
+ROOT = pathlib.Path(__file__).parent
+esc = html.escape
+
+
+def yen(n):
+    return f"{n:,}"
+
+
+def off(num, unit="%"):
+    u = '<i class="p">%</i>' if unit == "%" else '<i class="y">円</i>'
+    return f'<span class="off"><b>{num}</b><span class="off__u">{u}<i class="o">OFF</i></span></span>'
+
+
+def url(item_id):
+    return D.ITEM.format(item_id)
+
+
+def deal_card(it, rate):
+    img = f'<img src="images/{it["id"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="640" height="640">'
+    if it.get("tfal"):
+        price = ('<p class="deal__tfal">価格は商品ページでチェック</p>')
+    else:
+        price = (
+            f'<p class="deal__ref">{esc(it["ref_label"])} <s>{yen(it["ref"])}円</s></p>'
+            f'<p class="deal__price"><b>{yen(it["price"])}</b><span>円</span><small>(税込)</small></p>'
+        )
+    return (
+        f'<a class="deal" href="{url(it["id"])}">'
+        f'<span class="deal__img">{img}<span class="deal__badge">{off(rate)}</span></span>'
+        f'<span class="deal__body"><span class="deal__name">{esc(it["name"])}</span>'
+        f'<span class="deal__note">{esc(it["note"])}</span>{price}'
+        f'<span class="btn btn--gold">商品ページへ</span></span></a>'
+    )
+
+
+def item_card(it, tfal):
+    img = f'<img src="images/{it["id"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="640" height="640">'
+    if tfal:
+        price = '<span class="it__tfal">価格は商品ページで</span>'
+    else:
+        price = f'<span class="it__price"><b>{yen(it["price"])}</b>円<small>(税込)</small></span>'
+    return (
+        f'<a class="it" href="{url(it["id"])}"><span class="it__img">{img}</span>'
+        f'<span class="it__name">{esc(it["name"])}</span>{price}</a>'
+    )
+
+
+def cat_section(c):
+    tfal = c.get("tfal", False)
+    cards = "".join(item_card(it, tfal) for it in c["items"])
+    extra = ""
+    if tfal:
+        imgs = "".join(f'<img src="images/{i}.jpg" alt="" loading="lazy" width="640" height="640">' for i in D.TFAL_PAN_IMGS)
+        extra = (
+            f'<a class="pan" href="{D.TFAL_PAN}"><span class="pan__imgs">{imgs}</span>'
+            '<span class="pan__t">T-falフライパンは<br>こちらでチェック</span>'
+            '<span class="pan__s">取っ手がとれるインジニオ・ネオのセットや単品を、IH・ガス火別に選べます</span>'
+            '<span class="btn btn--red">フライパン売場へ</span></a>'
+        )
+    return (
+        f'<section class="cat" id="{c["key"]}"><h3 class="cat__h">{esc(c["name"])}</h3>'
+        f'<p class="cat__lead">{esc(c["lead"])}</p>{extra}<div class="grid">{cards}</div></section>'
+    )
+
+
+def main():
+    tpl = (ROOT / "template.html").read_text(encoding="utf-8")
+    nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
+    rail_nav = (
+        '<a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a>'
+        + "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
+    )
+    out = (
+        tpl.replace("{{HALF}}", "".join(deal_card(it, 50) for it in D.HALF))
+        .replace("{{OFF20}}", "".join(deal_card(it, 20) for it in D.OFF20))
+        .replace("{{CATS}}", "".join(cat_section(c) for c in D.CATS))
+        .replace("{{NAV}}", nav)
+        .replace("{{RAIL_NAV}}", rail_nav)
+        .replace("{{OFF50}}", off(50))
+        .replace("{{SHOP}}", D.SHOP)
+        .replace("{{TFAL_PAN}}", D.TFAL_PAN)
+        .replace("{{START}}", D.PERIOD["start"])
+        .replace("{{END}}", D.PERIOD["end"])
+    )
+    missing = [p for p in ("{{",) if p in out]
+    if missing:
+        raise SystemExit("テンプレートの差し込み漏れがあります")
+    (ROOT / "index.html").write_text(out, encoding="utf-8")
+    print("index.html を作成しました", len(out), "bytes")
+
+
+if __name__ == "__main__":
+    main()
