@@ -132,6 +132,8 @@ img{max-width:100%;height:auto;display:block}
 
 
 /* 20%OFF 横型カード */
+.deals>.deal:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
+.deals--one>.deal:last-child:nth-child(odd){width:auto;justify-self:stretch}
 .deals--one{grid-template-columns:1fr;max-width:none}
 .deals--one .deal{flex-direction:row;align-items:stretch}
 .deals--one .deal__img{flex:0 0 46%;display:flex;align-items:center}

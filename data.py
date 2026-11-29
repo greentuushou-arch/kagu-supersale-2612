@@ -15,9 +15,6 @@ HALF = [
     dict(id="goods-01929", name="象印 阪神タイガース承認 ステンレスマグ 500ml", note="野球観戦にも。保温・保冷のマグボトル", price=3300, ref=6600, ref_label="当店通常価格"),
     dict(id="goods-01930", name="象印 阪神タイガース承認 ステンレスタンブラー 450ml", note="デスクでも観戦でも。阪神カラーのタンブラー", price=2750, ref=5500, ref_label="当店通常価格"),
     dict(id="goods-01359", name="ライフオンプロダクツ ミニクリアファン LEDライト付", note="首から下げても手に持っても使えるハンディファン", price=814, ref=1628, ref_label="当店通常価格"),
-    dict(id="goods-592", name="シュライヒ ベロキラプトル", note="ドイツ生まれの手塗りフィギュア", price=462, ref=924, ref_label="当店通常価格"),
-    dict(id="goods-607", name="シュライヒ ケラトサウルス", note="ドイツ生まれの手塗りフィギュア", price=599, ref=1199, ref_label="当店通常価格"),
-    dict(id="goods-613", name="シュライヒ カプロスクス", note="ドイツ生まれの手塗りフィギュア", price=737, ref=1474, ref_label="当店通常価格"),
 ]
 
 # 超目玉 20%OFF
