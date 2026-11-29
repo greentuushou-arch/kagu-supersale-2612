@@ -95,7 +95,11 @@ img{max-width:100%;height:auto;display:block}
 .btn--gold{background:var(--g-gold);color:#2a1d00}
 .btn--red{background:var(--red);color:#fff}
 .btn--line{background:#06c755;color:#fff}
-.rail__line{margin-top:4px;color:#06c755;font-size:56px}
+.rail__box--line{padding:14px}
+.rail__lt{font-weight:700;font-size:15px;line-height:1.5}
+.rail__lt b{color:#06c755;font-size:20px;margin-right:2px}
+.rail__lt .en{font-weight:600;font-size:30px}
+.rail__box--line .btn{margin-top:8px;padding:9px 14px}
 .deals--one{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
 .deal-sec{background:linear-gradient(180deg,#1a1716,var(--black) 40%)}
 .deal20{border-top:1px solid var(--line)}
@@ -189,7 +193,7 @@ img{max-width:100%;height:auto;display:block}
   .rail__box{padding:18px 14px;background:var(--black);border:1px solid var(--gold);border-radius:6px}
   .rail__box+.rail__box{margin-top:14px}
   .rail__cd{font-weight:500;font-size:15px;color:var(--sub)}
-  .rail__cd b{font-family:Jost,sans-serif;font-weight:600;font-size:30px;color:var(--gold-l)}
+  .rail__cd b{font-family:Jost,sans-serif;font-weight:600;font-size:24px;color:var(--gold-l)}
   .rail__box .btn{font-size:15px}
   .rail__big{color:var(--red);font-size:64px;margin-top:4px}
 }
@@ -209,18 +213,11 @@ img{max-width:100%;height:auto;display:block}
     <p class="rail__cd" data-cd>&nbsp;</p>
   </div>
   <div class="rail__box">
-    <p style="font-weight:700;font-size:18px">スーパーSALE超目玉</p>
-    <p class="rail__big"><span class="off"><b>50</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></p>
-    <a class="btn btn--gold" href="#deal">半額商品を見る</a>
-  </div>
-  <div class="rail__box">
     <p style="font-weight:700;font-size:17px;line-height:1.5">T-falフライパンは<br>こちらでチェック</p>
     <a class="btn btn--red" href="https://www.rakuten.co.jp/sommelier/contents/tfal_pan/">フライパン売場へ</a>
   </div>
-  <div class="rail__box">
-    <p style="font-weight:700;font-size:17px;line-height:1.5">LINEお友達登録で</p>
-    <p class="rail__line"><span class="off"><b>330</b><span class="off__u"><i class="y">円</i><i class="o">OFF</i></span></span></p>
-    <p style="font-weight:700;font-size:15px">クーポンプレゼント</p>
+  <div class="rail__box rail__box--line">
+    <p class="rail__lt">LINEお友達登録で<br><b><span class="en">330</span>円OFF</b>クーポン</p>
     <a class="btn btn--line" href="https://link.rakuten.co.jp/0/112/084/">お友達追加する</a>
   </div>
 </aside>
