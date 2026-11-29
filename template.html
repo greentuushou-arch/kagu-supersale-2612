@@ -120,6 +120,29 @@ img{max-width:100%;height:auto;display:block}
 .fk__price small{font-size:16px;font-weight:500;margin-left:2px}
 .fk .btn{max-width:360px;font-size:16px}
 
+
+/* 20%OFF 横型カード */
+.deals--one{grid-template-columns:1fr;max-width:none}
+.deals--one .deal{flex-direction:row;align-items:stretch}
+.deals--one .deal__img{flex:0 0 46%;display:flex;align-items:center}
+.deals--one .deal__body{justify-content:center;padding:18px 16px}
+.deals--one .deal__name{font-size:18px}
+.deals--one .deal__ref{margin-top:12px;padding-top:0}
+.deals--one .deal__price b{font-size:min(10vw,52px)}
+.deals--one .btn{max-width:240px}
+
+/* 今年のヒットアイテム(キラキラ) */
+.hits{position:relative;overflow:hidden;border-top:1px solid var(--line);
+  background:radial-gradient(ellipse 90% 20% at 50% 0%,#e8b22e33,transparent 70%),var(--black)}
+.hits__in{position:relative;z-index:1}
+.hits__t{margin-top:12px;font-weight:700;font-size:min(9.4vw,54px);line-height:1.25}
+.hits__sparks{position:absolute;inset:0;pointer-events:none;z-index:2}
+.sp{position:absolute;display:block;width:var(--sz);height:var(--sz);animation:spfall linear infinite;opacity:0}
+.sp--s{background:var(--g-gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
+.sp--d{background:#fff;border-radius:50%}
+@keyframes spfall{0%{transform:translateY(-60px) rotate(0);opacity:0}15%{opacity:1}75%{opacity:.85}100%{transform:translateY(340px) rotate(200deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){.sp{animation:none;opacity:.7}}
+
 /* 強化売場 */
 .osusume{border-top:1px solid var(--line)}
 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
@@ -245,7 +268,17 @@ img{max-width:100%;height:auto;display:block}
     <p class="hd__lead">家具のソムリエで人気の家電・収納を売場ごとに集めました</p>
     <nav class="chips">{{NAV}}</nav>
     {{CATS}}
-    <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。「ティファール」売場の商品の価格は商品ページでご確認ください。</p>
+  </section>
+
+  <section class="sec hits" id="hits">
+    <div class="hits__sparks" aria-hidden="true">{{SPARKS}}</div>
+    <div class="hits__in">
+      <span class="hd__pill">コレ売れてます!</span>
+      <h2 class="hits__t gold"><span class="nw">今年の</span><span class="nw">ヒットアイテム</span></h2>
+      <p class="hd__lead">家具のソムリエで今年よく売れた、くらしの道具と家電</p>
+      {{HITS}}
+      <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。「ティファール」売場の商品の価格は商品ページでご確認ください。</p>
+    </div>
   </section>
 
   <footer class="foot">

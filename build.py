@@ -84,6 +84,21 @@ def cat_section(c):
     )
 
 
+def sparks(n=80):
+    """ヒットアイテム売場に降らせるキラキラ(位置は毎回同じになるよう固定の乱数)"""
+    import random
+    rnd = random.Random(2612)
+    out = []
+    for _ in range(n):
+        kind = rnd.choice(["s", "s", "d"])
+        out.append(
+            f'<i class="sp sp--{kind}" style="left:{rnd.uniform(2, 96):.1f}%;top:{rnd.uniform(0, 96):.1f}%;'
+            f'--sz:{rnd.uniform(10, 22) if kind == "s" else rnd.uniform(4, 7):.0f}px;'
+            f'animation-duration:{rnd.uniform(4, 8):.1f}s;animation-delay:-{rnd.uniform(0, 8):.1f}s"></i>'
+        )
+    return "".join(out)
+
+
 def main():
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
@@ -95,7 +110,9 @@ def main():
         tpl.replace("{{HALF}}", "".join(deal_card(it, 50) for it in D.HALF))
         .replace("{{FUKU}}", "".join(fuku_card(it) for it in D.FUKU))
         .replace("{{OFF20}}", "".join(deal_card(it, 20) for it in D.OFF20))
-        .replace("{{CATS}}", "".join(cat_section(c) for c in D.CATS))
+        .replace("{{CATS}}", "".join(cat_section(c) for c in D.CATS if not c.get("hit")))
+        .replace("{{HITS}}", "".join(cat_section(c) for c in D.CATS if c.get("hit")))
+        .replace("{{SPARKS}}", sparks())
         .replace("{{NAV}}", nav)
         .replace("{{RAIL_NAV}}", rail_nav)
         .replace("{{OFF50}}", off(50))

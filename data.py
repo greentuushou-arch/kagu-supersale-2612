@@ -54,7 +54,7 @@ CATS = [
         dict(id="t-fal-100", name="ティファール ハンドブレンダー ベビー"),
         dict(id="t-fal-335", name="ティファール 衣類スチーマー ピュアポップ"),
     ]),
-    dict(key="kitchen", name="キッチン収納・鍋", lead="出しっぱなしでもすっきり。長く使える道具", items=[
+    dict(key="kitchen", hit=True, name="キッチン収納・鍋", lead="出しっぱなしでもすっきり。長く使える道具", items=[
         dict(id="ymj-01044", name="山崎実業 隠せる調味料ラック タワー 2段", price=15950),
         dict(id="ymj-01130", name="山崎実業 ツーウェイ キッチン家電下引き出し＆スライドテーブル タワー", price=12650),
         dict(id="ymj-01403", name="山崎実業 マグネットレンジガード タワー 4枚パネル", price=7920),
@@ -62,7 +62,7 @@ CATS = [
         dict(id="wmf-083", name="WMF フュージョンテック ミネラルプロ ローキャセロール 20cm", price=31680),
         dict(id="goods-01199", name="野田琺瑯 アムケトル 2.0L", price=5779),
     ]),
-    dict(key="laundry", name="洗濯・洗面・バス", lead="干す・しまう・かける。水まわりの小さな困りごとに", items=[
+    dict(key="laundry", hit=True, name="洗濯・洗面・バス", lead="干す・しまう・かける。水まわりの小さな困りごとに", items=[
         dict(id="ymj-01021", name="山崎実業 折り畳み室内物干し タワー", price=12100),
         dict(id="ymj-01650", name="山崎実業 折り畳み室内物干し タワー 2連", price=16500),
         dict(id="ymj-01447", name="山崎実業 ウォール折り畳み物干し竿ホルダー タワー 2個組", price=6820),
@@ -72,7 +72,7 @@ CATS = [
         dict(id="ymj-00658", name="山崎実業 フィルムフック マグネットタンブラー タワー", price=1100),
         dict(id="ymj-00727", name="山崎実業 マグネットバスルームバスケット タワー", price=4510),
     ]),
-    dict(key="living", name="リビング・季節家電", lead="冬のおうち時間を快適に", items=[
+    dict(key="living", hit=True, name="リビング・季節家電", lead="冬のおうち時間を快適に", items=[
         dict(id="cado-031", name="cado ふとん乾燥機 FOEHN 002", price=19800),
         dict(id="ymj-01209", name="山崎実業 ゲーム機収納ラック タワー", price=18700),
         dict(id="ymj-01390", name="山崎実業 目隠しワゴン タワー L", price=13750),
