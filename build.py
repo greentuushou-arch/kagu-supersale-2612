@@ -88,7 +88,7 @@ def main():
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
     rail_nav = (
-        '<a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a><a href="#fuku">スーパーSALE福袋</a>'
+        '<a href="#fuku">スーパーSALE福袋</a><a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a>'
         + "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
     )
     out = (
