@@ -66,8 +66,9 @@ img{max-width:100%;height:auto;display:block}
 .fv__date .arr{color:var(--gold)}
 .fv__items{position:relative;display:flex;justify-content:center;gap:12px;margin:28px auto 0;max-width:480px}
 .fv__items img{width:31%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;padding:10px;border:3px solid var(--gold)}
-.fv__badge{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 30px;border-radius:999px;background:var(--red);color:#fff;font-weight:700}
-.fv__badge .lb{font-size:22px;line-height:1.2;text-align:left}
+.fv__badge{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:26px;padding:14px 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:700}
+.fv__badge .lb{font-size:18px;line-height:1.2;padding:4px 8px;border:2px solid #fff;border-radius:6px;white-space:nowrap}
+.fv__badge .bt-t{font-size:min(7.6vw,42px);line-height:1.2;letter-spacing:.02em;white-space:nowrap}
 .fv__badge .off{font-size:64px}
 .fv__cd{position:relative;margin-top:18px;font-weight:500;font-size:17px;color:var(--sub)}
 .fv__cd b{font-family:Jost,sans-serif;font-weight:600;font-size:26px;color:var(--gold-l);margin:0 2px}
@@ -145,12 +146,36 @@ img{max-width:100%;height:auto;display:block}
   background:radial-gradient(ellipse 90% 20% at 50% 0%,#e8b22e33,transparent 70%),var(--black)}
 .hits__in{position:relative;z-index:1}
 .hits__t{margin-top:12px;font-weight:700;font-size:min(9.4vw,54px);line-height:1.25}
-.hits__sparks{position:absolute;inset:0;pointer-events:none;z-index:2}
+.fv__sparks{position:absolute;inset:0;pointer-events:none;z-index:0}
+.fv>*:not(.fv__stars):not(.fv__sparks){z-index:1}
 .sp{position:absolute;display:block;width:var(--sz);height:var(--sz);animation:spfall linear infinite;opacity:0}
 .sp--s{background:var(--g-gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 .sp--d{background:#fff;border-radius:50%}
 @keyframes spfall{0%{transform:translateY(-60px) rotate(0);opacity:0}15%{opacity:1}75%{opacity:.85}100%{transform:translateY(340px) rotate(200deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.sp{animation:none;opacity:.7}}
+
+/* ヒットアイテムランキング(パタパタ掲示板) */
+.bt{margin:30px auto 0;padding:16px 12px 14px;border-radius:10px;background:#161311;border:3px solid var(--gold);box-shadow:inset 0 0 0 3px #000,0 10px 30px #0008}
+.bt__head{display:inline-block;padding:6px 22px;border-radius:999px;background:var(--g-gold);color:#2a1d00;font-weight:700;font-size:20px;letter-spacing:.1em}
+.bt__rows{display:grid;gap:8px;margin-top:14px}
+.bt__row{display:grid;grid-template-columns:84px 76px 1fr;align-items:center;gap:10px;padding:8px;border-radius:6px;background:linear-gradient(180deg,#2a2522 0 50%,#211d1a 50% 100%);text-align:left;transform-origin:50% 0;transition:background .2s}
+.bt__row:hover{background:linear-gradient(180deg,#3a322c 0 50%,#2c2622 50% 100%)}
+.bt__no{position:relative;display:flex;align-items:baseline;justify-content:center;gap:2px;height:76px;align-items:center;border-radius:4px;background:linear-gradient(180deg,#0b0a0a 0 49.5%,#000 49.5% 50.5%,#0b0a0a 50.5% 100%);color:var(--gold-l)}
+.bt__no b{font-family:Jost,sans-serif;font-weight:600;font-size:52px;line-height:1}
+.bt__no small{font-size:16px;font-weight:700;margin-top:18px}
+.bt__row:first-child .bt__no{background:linear-gradient(180deg,#c8101f 0 49.5%,#7a0a13 49.5% 50.5%,#c8101f 50.5% 100%);color:#fff}
+.bt__img{display:block;background:#fff;border-radius:4px;overflow:hidden}
+.bt__img img{width:76px;height:76px;object-fit:contain}
+.bt__name{display:block;font-weight:500;font-size:15px;line-height:1.45;color:#fff;letter-spacing:.02em}
+.bt__price{display:block;margin-top:4px;color:#ff5a6a;font-weight:900;font-size:15px;line-height:1;white-space:nowrap}
+.bt__price b{font-family:Jost,sans-serif;font-weight:600;font-size:23px}
+.bt__price small{font-size:14px;font-weight:500;margin-left:2px}
+.bt__foot{margin-top:10px;font-size:14px;color:var(--sub)}
+.bt.is-ready .bt__row{opacity:0;transform:rotateX(-90deg)}
+.bt.is-on .bt__row{animation:btflip .6s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--i) * .45s)}
+@keyframes btflip{0%{opacity:0;transform:rotateX(-90deg)}60%{opacity:1}100%{opacity:1;transform:rotateX(0)}}
+@media (max-width:420px){.bt__row{grid-template-columns:70px 64px 1fr;gap:8px}.bt__no{height:64px}.bt__no b{font-size:44px}.bt__img img{width:64px;height:64px}}
+@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__row{opacity:1;transform:none}.bt.is-on .bt__row{animation:none}}
 
 /* 強化売場 */
 .osusume{border-top:1px solid var(--line)}
@@ -232,6 +257,7 @@ img{max-width:100%;height:auto;display:block}
 
   <header class="fv">
     <div class="fv__stars"></div>
+    <div class="fv__sparks" aria-hidden="true">{{SPARKS}}</div>
     <h1 class="fv__title gold"><span class="r"><em>Rakuten</em>スーパー</span><span class="s">SALE</span></h1>
     <p class="fv__date"><span class="nw">12.4<span class="w">金</span>20:00</span><span class="arr">→</span><span class="nw">12.11<span class="w">金</span>1:59</span></p>
     <div class="fv__items">
@@ -239,7 +265,7 @@ img{max-width:100%;height:auto;display:block}
       <img src="images/goods-01929.jpg" alt="象印 ステンレスマグ">
       <img src="images/goods-01519.jpg" alt="リロ テーブルスキレット">
     </div>
-    <a class="fv__badge" href="#deal"><span class="lb">超目玉は<br>半額</span>{{OFF50}}</a>
+    <a class="fv__badge" href="#fuku"><span class="lb">超目玉</span><span class="bt-t">半額＆福袋</span></a>
     <p class="fv__cd" data-cd>&nbsp;</p>
   </header>
 
@@ -273,11 +299,15 @@ img{max-width:100%;height:auto;display:block}
   </section>
 
   <section class="sec hits" id="hits">
-    <div class="hits__sparks" aria-hidden="true">{{SPARKS}}</div>
     <div class="hits__in">
       <span class="hd__pill">コレ売れてます!</span>
       <h2 class="hits__t gold"><span class="nw">今年の</span><span class="nw">ヒットアイテム</span></h2>
       <p class="hd__lead">家具のソムリエで今年よく売れた、くらしの道具と家電</p>
+      <div class="bt" id="rank">
+        <p class="bt__head">ヒットアイテムランキング</p>
+        <div class="bt__rows">{{RANK}}</div>
+        <p class="bt__foot">家具のソムリエ 11月の売上をもとに集計</p>
+      </div>
       {{HITS}}
       <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。「ティファール」売場の商品の価格は商品ページでご確認ください。</p>
     </div>
@@ -303,6 +333,20 @@ img{max-width:100%;height:auto;display:block}
     els.forEach(function(el){el.innerHTML=html});
   }
   tick();setInterval(tick,1000);
+})();
+
+(function(){
+  var bt=document.querySelector(".bt");if(!bt||!("IntersectionObserver" in window))return;
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  bt.classList.add("is-ready");
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.disconnect();bt.classList.add("is-on");
+    bt.querySelectorAll(".flap").forEach(function(f){
+      var n=f.getAttribute("data-n"),row=f.closest(".bt__row"),d=parseFloat(getComputedStyle(row).getPropertyValue("--i"))*450,k=0;
+      setTimeout(function(){var t=setInterval(function(){f.textContent=Math.floor(Math.random()*9)+1;if(++k>8){clearInterval(t);f.textContent=n}},60)},d);
+    });
+  })},{threshold:.35});
+  io.observe(bt);
 })();
 </script>
 </body>

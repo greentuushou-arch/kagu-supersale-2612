@@ -99,6 +99,19 @@ def sparks(n=80):
     return "".join(out)
 
 
+def rank_board():
+    rows = []
+    for i, it in enumerate(D.RANK, 1):
+        rows.append(
+            f'<a class="bt__row" href="{url(it["id"])}" style="--i:{len(D.RANK) - i}">'
+            f'<span class="bt__no"><b class="flap" data-n="{i}">{i}</b><small>位</small></span>'
+            f'<span class="bt__img"><img src="images/{it["id"]}.jpg" alt="" loading="lazy" width="640" height="640"></span>'
+            f'<span class="bt__txt"><span class="bt__name">{esc(it["name"])}</span>'
+            f'<span class="bt__price"><b>{yen(it["price"])}</b>円<small>(税込)</small></span></span></a>'
+        )
+    return "".join(rows)
+
+
 def main():
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
@@ -113,6 +126,7 @@ def main():
         .replace("{{CATS}}", "".join(cat_section(c) for c in D.CATS if not c.get("hit")))
         .replace("{{HITS}}", "".join(cat_section(c) for c in D.CATS if c.get("hit")))
         .replace("{{SPARKS}}", sparks())
+        .replace("{{RANK}}", rank_board())
         .replace("{{NAV}}", nav)
         .replace("{{RAIL_NAV}}", rail_nav)
         .replace("{{OFF50}}", off(50))
