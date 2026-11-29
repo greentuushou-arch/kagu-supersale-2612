@@ -41,6 +41,11 @@ img{max-width:100%;height:auto;display:block}
 .sec{padding:56px 20px;text-align:center}
 
 
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 20px;background:var(--black);border-bottom:1px solid var(--line)}
+.topbar__shop{font-weight:700;font-size:17px;letter-spacing:.12em;color:var(--gold-l)}
+.topbar__link{padding:6px 14px;border:1px solid var(--gold);border-radius:999px;font-weight:500;font-size:14px;color:var(--gold-l);white-space:nowrap;transition:background .2s}
+.topbar__link:hover{background:#e8b22e22}
+
 /* FV */
 .fv{position:relative;padding:40px 20px 48px;text-align:center;overflow:hidden;
   background:radial-gradient(ellipse 70% 45% at 50% 30%,#e8b22e22,transparent 70%),var(--black)}
@@ -202,7 +207,7 @@ img{max-width:100%;height:auto;display:block}
 <body>
 
 <aside class="rail rail--l">
-  <p class="rail__shop">家具のソムリエ</p>
+  <p class="rail__shop"><a href="https://www.rakuten.co.jp/sommelier/">家具のソムリエ</a></p>
   <p class="rail__t gold">楽天スーパー<em>SALE</em></p>
   <p class="rail__d">12/4(金)20:00〜12/11(金)1:59</p>
   <nav class="rail__nav"><a href="#fuku">スーパーSALE福袋</a><a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a><a href="#kaden">キッチン家電</a><a href="#tfal">ティファール</a><a href="#kitchen">キッチン収納・鍋</a><a href="#laundry">洗濯・洗面・バス</a><a href="#living">リビング・季節家電</a><a href="https://www.rakuten.co.jp/sommelier/">ショップトップへ</a></nav>
@@ -223,10 +228,10 @@ img{max-width:100%;height:auto;display:block}
 </aside>
 
 <main class="page">
+  <div class="topbar"><a class="topbar__shop" href="https://www.rakuten.co.jp/sommelier/">家具のソムリエ</a><a class="topbar__link" href="https://www.rakuten.co.jp/sommelier/">ショップトップへ ›</a></div>
 
   <header class="fv">
     <div class="fv__stars"></div>
-    <p class="fv__shop">家具のソムリエ</p>
     <h1 class="fv__title gold"><span class="r"><em>Rakuten</em>スーパー</span><span class="s">SALE</span></h1>
     <p class="fv__date"><span class="nw">12.4<span class="w">金</span>20:00</span><span class="arr">→</span><span class="nw">12.11<span class="w">金</span>1:59</span></p>
     <div class="fv__items">
