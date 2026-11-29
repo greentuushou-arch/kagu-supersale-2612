@@ -41,6 +41,19 @@ def deal_card(it, rate):
     )
 
 
+def fuku_card(it):
+    inner = "".join(f"<li>{esc(x)}</li>" for x in it["inner"])
+    note = f'<span class="fk__note">{esc(it["note"])}</span>' if it["note"] else ""
+    return (
+        f'<a class="fk" href="{url(it["id"])}"><span class="fk__img">'
+        f'<img src="images/{it["img"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="720" height="668"></span>'
+        f'<span class="fk__body"><span class="fk__name">{esc(it["name"])}</span><ul class="fk__in">{inner}</ul>{note}'
+        '<span class="fk__gift"><span>特典</span>T-fal ぷくぷくシール付き</span>'
+        f'<span class="fk__price"><b>{yen(it["price"])}</b>円<small>(税込)</small></span>'
+        '<span class="btn btn--gold">福袋の商品ページへ</span></span></a>'
+    )
+
+
 def item_card(it, tfal):
     img = f'<img src="images/{it["id"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="640" height="640">'
     if tfal:
@@ -75,11 +88,12 @@ def main():
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
     rail_nav = (
-        '<a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a>'
+        '<a href="#deal">超目玉 半額</a><a href="#deal20">超目玉 20%OFF</a><a href="#fuku">スーパーSALE福袋</a>'
         + "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
     )
     out = (
         tpl.replace("{{HALF}}", "".join(deal_card(it, 50) for it in D.HALF))
+        .replace("{{FUKU}}", "".join(fuku_card(it) for it in D.FUKU))
         .replace("{{OFF20}}", "".join(deal_card(it, 20) for it in D.OFF20))
         .replace("{{CATS}}", "".join(cat_section(c) for c in D.CATS))
         .replace("{{NAV}}", nav)

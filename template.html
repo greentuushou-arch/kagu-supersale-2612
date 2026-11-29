@@ -59,10 +59,7 @@ img{max-width:100%;height:auto;display:block}
 .fv__date .w{display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:var(--gold);color:var(--black);font-family:"Noto Sans JP";font-weight:900;font-size:.6em;line-height:1;margin:0 .15em;vertical-align:.2em}
 .fv__date .arr{color:var(--gold)}
 .fv__items{position:relative;display:flex;justify-content:center;gap:12px;margin:28px auto 0;max-width:480px}
-.fv__items img{width:31%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;padding:10px;border:3px solid var(--gold);animation:float 3.4s ease-in-out infinite}
-.fv__items img:nth-child(2){animation-delay:-1.1s;transform:translateY(-8px)}
-.fv__items img:nth-child(3){animation-delay:-2.2s}
-@keyframes float{0%,100%{translate:0 0}50%{translate:0 -10px}}
+.fv__items img{width:31%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:50%;padding:10px;border:3px solid var(--gold)}
 .fv__badge{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:14px 30px;border-radius:999px;background:var(--red);color:#fff;font-weight:900}
 .fv__badge .lb{font-size:22px;line-height:1.2;text-align:left}
 .fv__badge .off{font-size:64px}
@@ -99,6 +96,26 @@ img{max-width:100%;height:auto;display:block}
 .deals--one{grid-template-columns:1fr;max-width:340px;margin-left:auto;margin-right:auto}
 .deal-sec{background:linear-gradient(180deg,#1a1716,var(--black) 40%)}
 .deal20{border-top:1px solid var(--line)}
+
+/* スーパーSALE福袋 */
+.fuku{border-top:1px solid var(--line);background:radial-gradient(ellipse 80% 40% at 50% 0%,#e8b22e26,transparent 70%),var(--black)}
+.fuku__t{margin-top:12px;font-weight:900;font-size:min(13vw,64px);line-height:1.15}
+.fks{display:grid;gap:20px;margin-top:28px}
+.fk{display:block;border:2px solid var(--gold);border-radius:8px;overflow:hidden;background:var(--cream);color:#1a1414;transition:transform .2s}
+.fk:hover{transform:translateY(-3px)}
+.fk__img{display:block;background:#1a1716}
+.fk__img img{width:100%}
+.fk__body{display:flex;flex-direction:column;align-items:center;padding:18px 16px 20px}
+.fk__name{font-weight:900;font-size:22px;line-height:1.4;word-break:auto-phrase}
+.fk__in{list-style:none;margin:8px 0 0;padding:0;font-size:15px;line-height:1.6;color:#4a3f37}
+.fk__in li+li::before{content:"＋ "}
+.fk__note{margin-top:6px;font-size:14px;color:#9a6a0a;font-weight:700}
+.fk__gift{margin-top:8px;font-size:15px;font-weight:700;color:var(--red)}
+.fk__gift span{display:inline-block;margin-right:6px;padding:0 8px;border-radius:3px;background:var(--red);color:#fff;font-size:14px}
+.fk__price{margin-top:8px;color:var(--red);font-weight:900;font-size:24px;line-height:1;white-space:nowrap}
+.fk__price b{font-family:Jost,sans-serif;font-weight:600;font-size:min(15vw,64px);letter-spacing:-.01em}
+.fk__price small{font-size:16px;font-weight:700;margin-left:2px}
+.fk .btn{max-width:360px;font-size:16px}
 
 /* 強化売場 */
 .osusume{border-top:1px solid var(--line)}
@@ -206,13 +223,20 @@ img{max-width:100%;height:auto;display:block}
     <div class="deals deals--one">{{OFF20}}</div>
   </section>
 
+  <section class="sec fuku" id="fuku">
+    <span class="hd__pill">早い者勝ち</span>
+    <h2 class="fuku__t gold">スーパーSALE福袋</h2>
+    <p class="hd__lead">ティファールの人気家電を、おトクな福袋に</p>
+    <div class="fks">{{FUKU}}</div>
+  </section>
+
   <section class="sec osusume" id="osusume">
     <span class="hd__pill">家具のソムリエのおすすめ</span>
     <h2 class="hd__t">カテゴリから探す</h2>
     <p class="hd__lead">家具のソムリエで人気の家電・収納を売場ごとに集めました</p>
     <nav class="chips">{{NAV}}</nav>
     {{CATS}}
-    <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。ティファール商品の価格は商品ページでご確認ください。</p>
+    <p class="note">価格は2026年11月29日時点の税込価格です。在庫や価格は変更になる場合があるので、商品ページでご確認ください。「ティファール」売場の商品の価格は商品ページでご確認ください。</p>
   </section>
 
   <footer class="foot">
