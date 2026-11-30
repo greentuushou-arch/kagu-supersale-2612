@@ -175,14 +175,11 @@ img{max-width:100%;height:auto;display:block}
 .bt__price small{font-size:14px;font-weight:500;margin-left:2px}
 .bt__foot{margin-top:10px;font-size:14px;color:var(--sub)}
 .bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:0}
-.bt.is-on .bt__row{animation:btflip 1.3s linear both;animation-delay:calc(var(--i) * .5s)}
-.bt.is-on .bt__no>*{animation:btshow-no 1.3s step-end both;animation-delay:calc(var(--i) * .5s)}
-.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:btshow 1.3s step-end both;animation-delay:calc(var(--i) * .5s)}
-@keyframes btflip{0%{transform:rotateX(0)}9%{transform:rotateX(-90deg)}18%{transform:rotateX(0)}27%{transform:rotateX(-90deg)}36%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}54%{transform:rotateX(0)}63%{transform:rotateX(-90deg)}72%{transform:rotateX(0)}80%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
-@keyframes btshow-no{0%{opacity:0}9%{opacity:1}100%{opacity:1}}
-@keyframes btshow{0%{opacity:0}80%{opacity:1}100%{opacity:1}}
+.bt__no>*,.bt__img,.bt__txt{transform-origin:50% 0}
+.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:btflip .6s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * .45s)}
+@keyframes btflip{0%{opacity:0;transform:rotateX(-90deg)}60%{opacity:1}100%{opacity:1;transform:rotateX(0)}}
 @media (max-width:420px){.bt__row{grid-template-columns:70px 64px minmax(0,1fr);gap:8px}.bt__no{height:64px}.bt__no b{font-size:44px}.bt__img img{width:64px;height:64px}}
-@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:1}.bt.is-on .bt__row,.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:none}}
+@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:1}.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:none}}
 
 /* 強化売場 */
 .osusume{border-top:1px solid var(--line)}
@@ -351,8 +348,8 @@ img{max-width:100%;height:auto;display:block}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;io.disconnect();bt.classList.add("is-on");
     bt.querySelectorAll(".flap").forEach(function(f){
-      var n=f.getAttribute("data-n"),row=f.closest(".bt__row"),d=parseFloat(getComputedStyle(row).getPropertyValue("--i"))*500,k=0;
-      setTimeout(function(){var t=setInterval(function(){f.textContent=Math.floor(Math.random()*9)+1;if(++k>14){clearInterval(t);f.textContent=n}},70)},d);
+      var n=f.getAttribute("data-n"),row=f.closest(".bt__row"),d=parseFloat(getComputedStyle(row).getPropertyValue("--i"))*450,k=0;
+      setTimeout(function(){var t=setInterval(function(){f.textContent=Math.floor(Math.random()*9)+1;if(++k>8){clearInterval(t);f.textContent=n}},60)},d);
     });
   })},{threshold:.35});
   io.observe(bt);
