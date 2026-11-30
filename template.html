@@ -174,11 +174,13 @@ img{max-width:100%;height:auto;display:block}
 .bt__price b{font-family:Jost,sans-serif;font-weight:600;font-size:23px}
 .bt__price small{font-size:14px;font-weight:500;margin-left:2px}
 .bt__foot{margin-top:10px;font-size:14px;color:var(--sub)}
-.bt.is-ready .bt__row{opacity:0;transform:rotateX(-90deg)}
-.bt.is-on .bt__row{animation:btflip .6s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:calc(var(--i) * .45s)}
-@keyframes btflip{0%{opacity:0;transform:rotateX(-90deg)}60%{opacity:1}100%{opacity:1;transform:rotateX(0)}}
+.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:0}
+.bt.is-on .bt__row{animation:btflip .7s ease-in-out both;animation-delay:calc(var(--i) * .45s)}
+.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:btshow .7s step-end both;animation-delay:calc(var(--i) * .45s)}
+@keyframes btflip{0%{transform:rotateX(0)}45%{transform:rotateX(-90deg)}100%{transform:rotateX(0)}}
+@keyframes btshow{0%{opacity:0}45%{opacity:1}100%{opacity:1}}
 @media (max-width:420px){.bt__row{grid-template-columns:70px 64px 1fr;gap:8px}.bt__no{height:64px}.bt__no b{font-size:44px}.bt__img img{width:64px;height:64px}}
-@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__row{opacity:1;transform:none}.bt.is-on .bt__row{animation:none}}
+@media (prefers-reduced-motion:reduce){.bt.is-ready .bt__no>*,.bt.is-ready .bt__img,.bt.is-ready .bt__txt{opacity:1}.bt.is-on .bt__row,.bt.is-on .bt__no>*,.bt.is-on .bt__img,.bt.is-on .bt__txt{animation:none}}
 
 /* 強化売場 */
 .osusume{border-top:1px solid var(--line)}
