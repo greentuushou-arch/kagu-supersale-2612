@@ -32,9 +32,11 @@ def deal_card(it, rate):
             f'<p class="deal__ref">{esc(it["ref_label"])} <s>{yen(it["ref"])}円</s></p>'
             f'<p class="deal__price"><b>{yen(it["price"])}</b><span>円</span><small>(税込)</small></p>'
         )
+    badge = ('<span class="deal__badge deal__badge--half">半額</span>' if rate == 50
+             else f'<span class="deal__badge">{off(rate)}</span>')
     return (
         f'<a class="deal" href="{url(it["id"])}">'
-        f'<span class="deal__img">{img}<span class="deal__badge">{off(rate)}</span></span>'
+        f'<span class="deal__img">{img}{badge}</span>'
         f'<span class="deal__body"><span class="deal__name">{esc(it["name"])}</span>'
         f'<span class="deal__note">{esc(it["note"])}</span>{price}'
         f'<span class="btn btn--gold">商品ページへ</span></span></a>'
