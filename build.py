@@ -84,17 +84,17 @@ def cat_section(c):
     )
 
 
-def sparks(n=80):
-    """ヒットアイテム売場に降らせるキラキラ(位置は毎回同じになるよう固定の乱数)"""
+def sparks(n=22):
+    """FVに降らせるキラキラ(控えめ・上品に。位置は固定の乱数)"""
     import random
     rnd = random.Random(2612)
     out = []
     for _ in range(n):
-        kind = rnd.choice(["s", "s", "d"])
+        kind = rnd.choice(["s", "s", "s", "d"])
         out.append(
-            f'<i class="sp sp--{kind}" style="left:{rnd.uniform(2, 96):.1f}%;top:{rnd.uniform(0, 96):.1f}%;'
-            f'--sz:{rnd.uniform(10, 22) if kind == "s" else rnd.uniform(4, 7):.0f}px;'
-            f'animation-duration:{rnd.uniform(4, 8):.1f}s;animation-delay:-{rnd.uniform(0, 8):.1f}s"></i>'
+            f'<i class="sp sp--{kind}" style="left:{rnd.uniform(3, 95):.1f}%;top:{rnd.uniform(0, 90):.1f}%;'
+            f'--sz:{rnd.uniform(7, 14) if kind == "s" else rnd.uniform(3, 5):.0f}px;'
+            f'animation-duration:{rnd.uniform(8, 13):.1f}s;animation-delay:-{rnd.uniform(0, 13):.1f}s"></i>'
         )
     return "".join(out)
 
