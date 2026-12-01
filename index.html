@@ -151,7 +151,43 @@ img{max-width:100%;height:auto;display:block}
 .hits__in{position:relative;z-index:1}
 .hits__t{margin-top:12px;font-weight:700;font-size:min(9.4vw,54px);line-height:1.25}
 .fv__sparks{position:absolute;inset:0;pointer-events:none;z-index:0}
-.fv>*:not(.fv__stars):not(.fv__sparks){z-index:1}
+.fv>*:not(.fv__stars):not(.fv__sparks):not(.fv__beams){z-index:1}
+
+/* FV演出: 電球の看板枠 */
+.fv__sign{position:relative;margin:6px auto 0;max-width:500px;padding:26px 12px 22px;border-radius:18px;border:2px solid #e8b22e88;background:radial-gradient(ellipse at 50% 40%,#e8b22e14,transparent 70%)}
+.fv__bulbs{position:absolute;inset:0;pointer-events:none}
+.fv__bulbs i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 2px #ffcf4d99;animation:bulb 1.2s steps(1) infinite}
+.fv__bulbs i:nth-child(odd){animation-delay:-.6s}
+@keyframes bulb{0%{opacity:1}50%{opacity:.25}}
+.fv__sign .fv__title{margin-top:0}
+.fv__sign .fv__date{font-size:min(5.6vw,34px);gap:6px;flex-wrap:nowrap}
+/* SALEに光が走る */
+.fv__title .s{background:linear-gradient(105deg,transparent 42%,#fff8 50%,transparent 58%) no-repeat,var(--g-gold);background-size:300% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out 1.6s infinite}
+@keyframes shine{0%{background-position:150% 0,0 0}35%,100%{background-position:-50% 0,0 0}}
+/* サーチライト */
+.fv__beams{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.fv__beams i{position:absolute;bottom:-10%;width:46%;height:120%;background:linear-gradient(0deg,#ffd66b33,transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);transform-origin:50% 100%}
+.fv__beams i:nth-child(1){left:-6%;animation:beamL 7s ease-in-out infinite alternate}
+.fv__beams i:nth-child(2){right:-6%;animation:beamR 7s ease-in-out infinite alternate}
+@keyframes beamL{from{transform:rotate(-22deg)}to{transform:rotate(14deg)}}
+@keyframes beamR{from{transform:rotate(22deg)}to{transform:rotate(-14deg)}}
+/* バッジに光 */
+.fv__badge{overflow:hidden}
+.fv__badge::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(105deg,transparent,#fff6,transparent);transform:skewX(-20deg);animation:badgeshine 3.5s ease-in-out 2.2s infinite}
+@keyframes badgeshine{0%{left:-40%}40%,100%{left:120%}}
+/* 開いたときの登場 */
+.fv__sign{animation:signin .7s cubic-bezier(.2,1,.3,1) both}
+.fv__title .s{animation:stamp .55s cubic-bezier(.3,1.5,.5,1) .35s both,shine 4.5s ease-in-out 1.6s infinite}
+.fv__date{animation:fadeup .5s ease-out .75s both}
+.fv__items img{animation:pop .5s cubic-bezier(.3,1.6,.5,1) both}
+.fv__items img:nth-child(1){animation-delay:.95s}.fv__items img:nth-child(2){animation-delay:1.08s}.fv__items img:nth-child(3){animation-delay:1.21s}
+.fv__badge{animation:fadeup .5s ease-out 1.45s both}
+.fv__cd{animation:fadeup .5s ease-out 1.6s both}
+@keyframes signin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes stamp{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
+@keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fv__sign,.fv__title .s,.fv__date,.fv__items img,.fv__badge,.fv__cd,.fv__beams i,.fv__bulbs i,.fv__badge::after{animation:none!important}}
 .sp{position:absolute;display:block;width:var(--sz);height:var(--sz);animation:spfall linear infinite;opacity:0}
 .sp--s{background:var(--g-gold);clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%)}
 .sp--d{background:#fff8dc;border-radius:50%}
@@ -264,8 +300,12 @@ img{max-width:100%;height:auto;display:block}
   <header class="fv">
     <div class="fv__stars"></div>
     <div class="fv__sparks" aria-hidden="true"><i class="sp sp--s" style="left:65.7%;top:0.5%;--sz:9px;animation-duration:8.6s;animation-delay:-5.1s"></i><i class="sp sp--s" style="left:60.3%;top:83.3%;--sz:9px;animation-duration:9.9s;animation-delay:-10.5s"></i><i class="sp sp--s" style="left:71.5%;top:18.9%;--sz:8px;animation-duration:9.9s;animation-delay:-4.8s"></i><i class="sp sp--s" style="left:18.2%;top:24.1%;--sz:10px;animation-duration:8.3s;animation-delay:-0.7s"></i><i class="sp sp--s" style="left:76.7%;top:80.3%;--sz:12px;animation-duration:8.8s;animation-delay:-4.3s"></i><i class="sp sp--s" style="left:22.2%;top:3.4%;--sz:10px;animation-duration:12.1s;animation-delay:-12.0s"></i><i class="sp sp--s" style="left:90.8%;top:10.9%;--sz:11px;animation-duration:12.1s;animation-delay:-7.8s"></i><i class="sp sp--s" style="left:81.2%;top:35.1%;--sz:11px;animation-duration:8.8s;animation-delay:-3.9s"></i><i class="sp sp--s" style="left:74.2%;top:12.8%;--sz:9px;animation-duration:12.4s;animation-delay:-8.1s"></i><i class="sp sp--s" style="left:26.8%;top:60.5%;--sz:9px;animation-duration:12.1s;animation-delay:-7.3s"></i><i class="sp sp--s" style="left:54.5%;top:87.8%;--sz:11px;animation-duration:9.9s;animation-delay:-3.2s"></i><i class="sp sp--d" style="left:89.5%;top:35.2%;--sz:4px;animation-duration:9.4s;animation-delay:-3.7s"></i><i class="sp sp--s" style="left:39.0%;top:24.7%;--sz:8px;animation-duration:9.0s;animation-delay:-5.2s"></i><i class="sp sp--d" style="left:38.5%;top:66.0%;--sz:5px;animation-duration:10.3s;animation-delay:-5.4s"></i><i class="sp sp--s" style="left:6.7%;top:53.2%;--sz:10px;animation-duration:9.1s;animation-delay:-10.2s"></i><i class="sp sp--s" style="left:17.1%;top:11.2%;--sz:11px;animation-duration:8.9s;animation-delay:-6.1s"></i><i class="sp sp--d" style="left:55.0%;top:40.2%;--sz:4px;animation-duration:11.0s;animation-delay:-2.6s"></i><i class="sp sp--d" style="left:70.5%;top:70.7%;--sz:4px;animation-duration:8.3s;animation-delay:-12.5s"></i><i class="sp sp--s" style="left:45.5%;top:65.4%;--sz:11px;animation-duration:9.8s;animation-delay:-11.0s"></i><i class="sp sp--d" style="left:74.5%;top:75.4%;--sz:4px;animation-duration:11.3s;animation-delay:-10.8s"></i><i class="sp sp--s" style="left:29.7%;top:83.1%;--sz:10px;animation-duration:9.5s;animation-delay:-1.4s"></i><i class="sp sp--s" style="left:71.0%;top:24.9%;--sz:11px;animation-duration:10.7s;animation-delay:-4.9s"></i></div>
+    <div class="fv__beams" aria-hidden="true"><i></i><i></i></div>
+    <div class="fv__sign">
+    <div class="fv__bulbs" aria-hidden="true"></div>
     <h1 class="fv__title gold"><span class="r"><em>Rakuten</em>スーパー</span><span class="s">SALE</span></h1>
     <p class="fv__date"><span class="nw">12.4<span class="w">金</span>20:00</span><span class="arr">→</span><span class="nw">12.11<span class="w">金</span>1:59</span></p>
+    </div>
     <div class="fv__items">
       <img src="images/goods-013.jpg" alt="リロ 無水調理鍋">
       <img src="images/goods-01929.jpg" alt="象印 ステンレスマグ">
@@ -355,6 +395,22 @@ img{max-width:100%;height:auto;display:block}
     });
   })},{threshold:.35});
   io.observe(bt);
+})();
+
+(function(){
+  var box=document.querySelector(".fv__bulbs");if(!box)return;
+  function draw(){
+    var w=box.offsetWidth,h=box.offsetHeight,gap=22,html="",r=18;
+    var per=2*(w+h),n=Math.max(8,Math.round(per/gap));
+    for(var k=0;k<n;k++){
+      var d=k*per/n,x,y;
+      if(d<w){x=d;y=0}else if(d<w+h){x=w;y=d-w}else if(d<2*w+h){x=w-(d-w-h);y=h}else{x=0;y=h-(d-2*w-h)}
+      x=Math.min(Math.max(x,r*.3),w-r*.3);y=Math.min(Math.max(y,r*.3),h-r*.3);
+      html+='<i style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"></i>';
+    }
+    box.innerHTML=html;
+  }
+  draw();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(draw,150)});
 })();
 </script>
 </body>
