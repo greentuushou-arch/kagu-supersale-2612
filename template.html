@@ -120,6 +120,34 @@ img{max-width:100%;height:auto;display:block}
 .fk:hover{transform:translateY(-3px)}
 .fk__img{display:block;background:#1a1716}
 .fk__img img{width:100%}
+/* 福袋の紙袋カバー → パーンとはじけて写真が出る */
+.fk__img{position:relative;overflow:hidden}
+.bag{display:none}
+.js-fk .bag{display:block;position:absolute;inset:0;cursor:pointer;z-index:2}
+.bag__q{position:absolute;width:50%;height:50%;
+  background:repeating-linear-gradient(90deg,#0000 0 22px,#0000000d 22px 24px),linear-gradient(180deg,#a90d19 0 13%,#8a0a14 13% 14.5%,#d4111f 14.5% 100%);
+  background-size:200% 200%;transition:transform .7s cubic-bezier(.2,.8,.3,1),opacity .7s}
+.bag__q--tl{left:0;top:0;background-position:0 0}
+.bag__q--tr{right:0;top:0;background-position:100% 0}
+.bag__q--bl{left:0;bottom:0;background-position:0 100%}
+.bag__q--br{right:0;bottom:0;background-position:100% 100%}
+.bag__hd{position:absolute;left:50%;top:2%;width:34%;height:18%;margin-left:-17%;border:6px solid #f3d9a4;border-bottom:0;border-radius:60% 60% 0 0;transition:opacity .3s}
+.bag__lb{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);padding:14px 34px 16px;background:#fff;color:#c8101f;border-radius:6px;font-weight:700;font-size:min(13vw,64px);line-height:1;letter-spacing:.1em;white-space:nowrap;box-shadow:0 6px 0 #8a0a14;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s}
+.bag__bits{position:absolute;left:50%;top:54%;width:0;height:0}
+.bag__bits i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:2px;background:var(--c);opacity:0}
+.bag.is-wait .bag__lb{animation:bagwiggle .9s ease-in-out infinite}
+@keyframes bagwiggle{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.bag.is-pop{pointer-events:none}
+.bag.is-pop .bag__q--tl{transform:translate(-70%,-70%) rotate(-25deg);opacity:0}
+.bag.is-pop .bag__q--tr{transform:translate(70%,-70%) rotate(25deg);opacity:0}
+.bag.is-pop .bag__q--bl{transform:translate(-70%,70%) rotate(20deg);opacity:0}
+.bag.is-pop .bag__q--br{transform:translate(70%,70%) rotate(-20deg);opacity:0}
+.bag.is-pop .bag__hd{opacity:0}
+.bag.is-pop .bag__lb{transform:translate(-50%,-50%) scale(1.6);opacity:0}
+.bag.is-pop .bag__bits i{animation:bagbit .8s cubic-bezier(.1,.8,.3,1) forwards}
+@keyframes bagbit{0%{opacity:1;transform:rotate(var(--a)) translateX(0) rotate(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) rotate(220deg)}}
+.bag.is-gone{display:none}
+@media (prefers-reduced-motion:reduce){.js-fk .bag{display:none}}
 .fk__body{display:flex;flex-direction:column;align-items:center;padding:18px 16px 20px}
 .fk__name{font-weight:700;font-size:22px;line-height:1.4;word-break:auto-phrase}
 .fk__in{list-style:none;margin:8px 0 0;padding:0;font-size:15px;line-height:1.6;color:#4a3f37}
@@ -270,6 +298,7 @@ img{max-width:100%;height:auto;display:block}
   .rail__big{color:var(--red);font-size:64px;margin-top:4px}
 }
 </style>
+<script>document.documentElement.classList.add("js-fk")</script>
 </head>
 <body>
 
@@ -411,6 +440,19 @@ img{max-width:100%;height:auto;display:block}
     box.innerHTML=html;
   }
   draw();var tm;window.addEventListener("resize",function(){clearTimeout(tm);tm=setTimeout(draw,150)});
+})();
+
+(function(){
+  var bags=document.querySelectorAll(".bag");if(!bags.length)return;
+  function pop(b){if(b.classList.contains("is-pop"))return;b.classList.remove("is-wait");b.classList.add("is-pop");setTimeout(function(){b.classList.add("is-gone")},900)}
+  bags.forEach(function(b){
+    b.addEventListener("click",function(e){e.preventDefault();pop(b)});
+  });
+  if(!("IntersectionObserver" in window)){bags.forEach(pop);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target;b.classList.add("is-wait");setTimeout(function(){pop(b)},900);
+  })},{threshold:.6});
+  bags.forEach(function(b){io.observe(b)});
 })();
 </script>
 </body>

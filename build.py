@@ -43,12 +43,25 @@ def deal_card(it, rate):
     )
 
 
+def bag_cover():
+    """福袋の写真にかぶせる赤い紙袋(画面に入るとはじけて写真が出る)"""
+    import random
+    rnd = random.Random(7)
+    quads = "".join(f'<i class="bag__q bag__q--{k}"></i>' for k in ("tl", "tr", "bl", "br"))
+    bits = "".join(
+        f'<i style="--a:{a}deg;--d:{rnd.uniform(110, 190):.0f}px;--c:{rnd.choice(["#ffe58f", "#e8b22e", "#fff", "#ff5a6a"])}"></i>'
+        for a in range(0, 360, 24)
+    )
+    return (f'<span class="bag" aria-hidden="true">{quads}<span class="bag__hd"></span>'
+            f'<span class="bag__lb">福袋</span><span class="bag__bits">{bits}</span></span>')
+
+
 def fuku_card(it):
     inner = "".join(f"<li>{esc(x)}</li>" for x in it["inner"])
     note = f'<span class="fk__note">{esc(it["note"])}</span>' if it["note"] else ""
     return (
         f'<a class="fk" href="{url(it["id"])}"><span class="fk__img">'
-        f'<img src="images/{it["img"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="720" height="668"></span>'
+        f'<img src="images/{it["img"]}.jpg" alt="{esc(it["name"])}" loading="lazy" width="720" height="668">{bag_cover()}</span>'
         f'<span class="fk__body"><span class="fk__name">{esc(it["name"])}</span><ul class="fk__in">{inner}</ul>{note}'
         '<span class="fk__gift"><span>特典</span>T-fal ぷくぷくシール付き</span>'
         f'<span class="fk__price"><b>{yen(it["price"])}</b>円<small>(税込)</small></span>'
