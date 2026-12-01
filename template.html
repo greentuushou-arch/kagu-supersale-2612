@@ -193,7 +193,6 @@ img{max-width:100%;height:auto;display:block}
 .fv__sign .fv__date{font-size:min(5.6vw,34px);gap:6px;flex-wrap:nowrap}
 /* SALEに光が走る */
 .fv__title .s{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
-@keyframes shine{0%{background-position:150% 0,0 0}35%,100%{background-position:-50% 0,0 0}}
 /* サーチライト */
 .fv__beams{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
 .fv__beams i{position:absolute;bottom:-10%;width:46%;height:120%;background:linear-gradient(0deg,#ffd66b33,transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);transform-origin:50% 100%}
@@ -210,8 +209,6 @@ img{max-width:100%;height:auto;display:block}
 .fv__items img:nth-child(1){animation-delay:.95s}.fv__items img:nth-child(2){animation-delay:1.08s}.fv__items img:nth-child(3){animation-delay:1.21s}
 .fv__badge{animation:fadeup .5s ease-out 1.45s both}
 .fv__cd{animation:fadeup .5s ease-out 1.6s both}
-@keyframes signin{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
-@keyframes stamp{from{opacity:0;transform:scale(1.7)}to{opacity:1;transform:none}}
 @keyframes fadeup{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.fv__sign,.fv__title .s,.fv__date,.fv__items img,.fv__badge,.fv__cd,.fv__beams i,.fv__bulbs i,.fv__badge::after{animation:none!important}}
