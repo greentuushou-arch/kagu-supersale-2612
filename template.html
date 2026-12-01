@@ -182,12 +182,14 @@ img{max-width:100%;height:auto;display:block}
 .fv>*:not(.fv__stars):not(.fv__sparks):not(.fv__beams){z-index:1}
 
 /* FV演出: 電球の看板枠 */
-.fv__sign{position:relative;margin:6px auto 0;max-width:500px;padding:26px 12px 22px;border-radius:18px;border:2px solid #e8b22e88;background:radial-gradient(ellipse at 50% 40%,#e8b22e14,transparent 70%)}
+.fv__sign{position:relative;margin:6px auto 0;max-width:500px;padding:30px 20px 24px;border-radius:18px;border:2px solid #e8b22e88;background:radial-gradient(ellipse at 50% 40%,#e8b22e14,transparent 70%)}
 .fv__bulbs{position:absolute;inset:0;pointer-events:none}
 .fv__bulbs i{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 6px 2px #ffcf4d99;animation:bulb 1.2s steps(1) infinite}
 .fv__bulbs i:nth-child(odd){animation-delay:-.6s}
 @keyframes bulb{0%{opacity:1}50%{opacity:.25}}
 .fv__sign .fv__title{margin-top:0}
+.fv__sign .fv__title .r{font-size:min(9.6vw,56px)}
+.fv__sign .fv__title .s{font-size:min(30vw,178px)}
 .fv__sign .fv__date{font-size:min(5.6vw,34px);gap:6px;flex-wrap:nowrap}
 /* SALEに光が走る */
 .fv__title .s{background:linear-gradient(105deg,transparent 42%,#fff8 50%,transparent 58%) no-repeat,var(--g-gold);background-size:300% 100%,100% 100%;background-position:150% 0,0 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4.5s ease-in-out 1.6s infinite}
