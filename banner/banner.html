@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>家具のソムリエ スーパーSALE 誘導バナー</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* 使い方: banner.html?s=900 / ?s=311 → sh export.sh で 1600x900・1600x311 を書き出し */
+:root{--gold:#e8b22e;--gold-l:#ffe58f;--red:#e3122d;
+  --g-gold:linear-gradient(180deg,#ffe58f 0%,#e8b22e 45%,#b8860b 70%,#ffe08a 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{background:#0b0a0a;overflow:hidden}
+body{font-family:"Noto Sans JP",sans-serif;color:#fff;letter-spacing:.03em}
+.bn{position:relative;width:1600px;overflow:hidden;
+  background:radial-gradient(ellipse 45% 70% at 30% 45%,#e8b22e22,transparent 70%),linear-gradient(90deg,#0b0a0a 0 62%,#1a0508 100%)}
+.gold{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+.num{font-family:Jost,sans-serif;font-weight:600}
+/* サーチライト */
+.beam{position:absolute;bottom:-5%;width:620px;height:120%;background:linear-gradient(0deg,#ffd66b30,transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);transform-origin:50% 100%}
+/* 電球の枠 */
+.sign{position:absolute;border:3px solid #e8b22e99;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#e8b22e18,transparent 70%)}
+.sign i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 3px #ffcf4d99}
+.sign i.off{background:#6b5a35;box-shadow:none}
+/* ランキングのキャプチャ */
+.cap{position:absolute;border-radius:16px;box-shadow:0 0 0 2px #e8b22e,0 20px 60px #000c,0 0 80px #e8b22e40}
+.cap img{display:block;width:100%;border-radius:14px}
+.cap-lb{position:absolute;padding:10px 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:900;white-space:nowrap}
+/* テキスト */
+.shop{font-weight:700;color:var(--gold-l);letter-spacing:.16em}
+.ttl{font-weight:700;line-height:.95}
+.ttl .r{display:block;white-space:nowrap}
+.ttl .r em{font-family:Jost,sans-serif;font-style:normal;font-weight:600}
+.ttl .s{display:block;font-family:Jost,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:.86}
+.date{font-family:Jost,sans-serif;font-weight:600;color:var(--gold-l);white-space:nowrap;line-height:1}
+.date .w{display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:var(--gold);color:#0b0a0a;font-family:"Noto Sans JP";font-weight:900;font-size:.58em;line-height:1;margin:0 .14em;vertical-align:.22em}
+.date .arr{color:var(--gold);margin:0 .18em}
+.half{display:inline-flex;align-items:center;background:var(--red);border-radius:999px;font-weight:900;white-space:nowrap;line-height:1}
+.half small{font-weight:700;margin-right:.3em}
+.go{display:inline-block;border-radius:999px;background:var(--g-gold);color:#2a1d00;font-weight:900;white-space:nowrap;line-height:1}
+
+/* ---- 1600x900 ---- */
+.s900 .bn{height:900px}
+.s900 .sign{left:56px;top:50px;width:900px;height:520px}
+.s900 .txt{position:absolute;left:56px;top:50px;width:900px;text-align:center}
+.s900 .shop{margin-top:44px;font-size:40px}
+.s900 .ttl{margin-top:12px}
+.s900 .ttl .r{font-size:96px}
+.s900 .ttl .s{font-size:250px;margin-top:4px}
+.s900 .date{margin-top:-2px;font-size:62px}
+.s900 .row{position:absolute;left:56px;top:612px;width:900px;display:flex;flex-direction:column;align-items:center;gap:26px}
+.s900 .half{padding:18px 48px;font-size:108px}
+.s900 .half small{font-size:56px}
+.s900 .go{padding:18px 56px;font-size:44px}
+.s900 .cap{left:1020px;top:110px;width:660px}
+.s900 .cap-lb{left:1060px;top:70px;font-size:40px}
+
+/* ---- 1600x311 ---- */
+.s311 .bn{height:311px}
+.s311 .sign{left:30px;top:22px;width:560px;height:267px}
+.s311 .txt{position:absolute;left:30px;top:22px;width:560px;text-align:center}
+.s311 .shop{margin-top:20px;font-size:26px}
+.s311 .ttl{margin-top:2px}
+.s311 .ttl .r{font-size:52px}
+.s311 .ttl .s{font-size:124px}
+.s311 .date{display:none}
+.s311 .mid{position:absolute;left:630px;top:30px;width:520px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.s311 .half{padding:12px 34px;font-size:74px}
+.s311 .half small{font-size:38px}
+.s311 .date2{font-family:Jost,sans-serif;font-weight:600;color:var(--gold-l);white-space:nowrap;line-height:1;font-size:44px}
+.s311 .go{padding:12px 40px;font-size:30px}
+.s311 .cap{left:1190px;top:54px;width:420px}
+.s311 .cap-lb{display:none}
+.s900 .date2{display:none}
+</style>
+</head>
+<body>
+<div class="bn">
+  <i class="beam" style="left:-120px;transform:rotate(-16deg)"></i>
+  <i class="beam" style="left:520px;transform:rotate(14deg)"></i>
+  <div class="sign" id="sign"></div>
+  <div class="txt">
+    <p class="shop">家具のソムリエ</p>
+    <h1 class="ttl gold"><span class="r"><em>Rakuten</em>スーパー</span><span class="s">SALE</span></h1>
+    <p class="date"><span class="num">12.4</span><span class="w">金</span>20:00<span class="arr">→</span>12.11<span class="w">金</span>1:59</p>
+  </div>
+  <div class="row mid">
+    <p class="half"><small>最大</small>半額</p>
+    <p class="date2">12.4<span class="w" style="display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:#e8b22e;color:#0b0a0a;font-family:'Noto Sans JP';font-weight:900;font-size:.58em;margin:0 .14em;vertical-align:.22em">金</span>20:00 → 12.11<span class="w" style="display:inline-grid;place-items:center;width:1.05em;height:1.05em;border-radius:50%;background:#e8b22e;color:#0b0a0a;font-family:'Noto Sans JP';font-weight:900;font-size:.58em;margin:0 .14em;vertical-align:.22em">金</span>1:59</p>
+    <p class="go">福袋・ランキングも会場でチェック</p>
+  </div>
+  <div class="cap"><img src="rank-cap.png" alt=""></div>
+</div>
+<script>
+  var s=new URLSearchParams(location.search).get("s")||"900";
+  document.documentElement.className="s"+s;
+  (function(){
+    var box=document.getElementById("sign"),w=box.offsetWidth,h=box.offsetHeight,gap=s==="311"?20:28,per=2*(w+h),n=Math.round(per/gap),html="",r=22;
+    for(var k=0;k<n;k++){var d=k*per/n,x,y;
+      if(d<w){x=d;y=0}else if(d<w+h){x=w;y=d-w}else if(d<2*w+h){x=w-(d-w-h);y=h}else{x=0;y=h-(d-2*w-h)}
+      x=Math.min(Math.max(x,r*.3),w-r*.3);y=Math.min(Math.max(y,r*.3),h-r*.3);
+      html+='<i class="'+(k%2?"off":"")+'" style="left:'+x.toFixed(1)+'px;top:'+y.toFixed(1)+'px"></i>';}
+    box.innerHTML=html;
+  })();
+</script>
+</body>
+</html>
