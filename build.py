@@ -53,7 +53,7 @@ def bag_cover():
         for a in range(0, 360, 24)
     )
     return (f'<span class="bag" aria-hidden="true">{quads}<span class="bag__hd"></span>'
-            f'<span class="bag__lb">福袋</span><span class="bag__bits">{bits}</span></span>')
+            f'<span class="bag__sub"><em>Rakuten</em>スーパー<em>SALE</em></span><span class="bag__lb">福袋</span><span class="bag__bits">{bits}</span></span>')
 
 
 def fuku_card(it):

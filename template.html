@@ -132,11 +132,12 @@ img{max-width:100%;height:auto;display:block}
 .bag__q--bl{left:0;bottom:0;background-position:0 100%}
 .bag__q--br{right:0;bottom:0;background-position:100% 100%}
 .bag__hd{position:absolute;left:50%;top:2%;width:34%;height:18%;margin-left:-17%;border:6px solid #f3d9a4;border-bottom:0;border-radius:60% 60% 0 0;transition:opacity .3s}
-.bag__lb{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);color:#fff;font-weight:700;font-size:min(24vw,130px);line-height:1;letter-spacing:.08em;white-space:nowrap;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s}
+.bag__lb{position:absolute;left:50%;top:60%;transform:translate(-50%,-50%);color:#fff;font-weight:700;font-size:min(24vw,130px);line-height:1;letter-spacing:.08em;white-space:nowrap;transition:transform .45s cubic-bezier(.3,1.6,.5,1),opacity .45s}
+.bag__sub{position:absolute;left:50%;top:37%;transform:translateX(-50%);color:#fff;font-weight:700;font-size:min(7vw,36px);line-height:1;letter-spacing:.04em;white-space:nowrap;transition:opacity .3s}
+.bag__sub em{font-family:Jost,sans-serif;font-style:normal;font-weight:600;letter-spacing:.02em}
+.bag__sub em:last-child{margin-left:.25em}
 .bag__bits{position:absolute;left:50%;top:54%;width:0;height:0}
 .bag__bits i{position:absolute;width:12px;height:12px;margin:-6px;border-radius:2px;background:var(--c);opacity:0}
-.bag.is-wait .bag__lb{animation:bagwiggle .9s ease-in-out infinite}
-@keyframes bagwiggle{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
 .bag.is-pop{pointer-events:none}
 .bag.is-pop .bag__q--tl{transform:translate(-70%,-70%) rotate(-25deg);opacity:0}
 .bag.is-pop .bag__q--tr{transform:translate(70%,-70%) rotate(25deg);opacity:0}
@@ -144,6 +145,7 @@ img{max-width:100%;height:auto;display:block}
 .bag.is-pop .bag__q--br{transform:translate(70%,70%) rotate(-20deg);opacity:0}
 .bag.is-pop .bag__hd{opacity:0}
 .bag.is-pop .bag__lb{transform:translate(-50%,-50%) scale(1.6);opacity:0}
+.bag.is-pop .bag__sub{opacity:0}
 .bag.is-pop .bag__bits i{animation:bagbit .8s cubic-bezier(.1,.8,.3,1) forwards}
 @keyframes bagbit{0%{opacity:1;transform:rotate(var(--a)) translateX(0) rotate(0)}100%{opacity:0;transform:rotate(var(--a)) translateX(var(--d)) rotate(220deg)}}
 .bag.is-gone{display:none}
