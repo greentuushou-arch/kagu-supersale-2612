@@ -9,16 +9,15 @@
 :root{--gold:#e8b22e;--gold-l:#ffe58f;--red:#e3122d;
   --g-gold:linear-gradient(180deg,#ffe58f 0%,#e8b22e 45%,#b8860b 70%,#ffe08a 100%)}
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#0b0a0a;overflow:hidden}
+html,body{background:#000;overflow:hidden}
 body{font-family:"Noto Sans JP",sans-serif;color:#fff;letter-spacing:.03em}
-.bn{position:relative;width:1600px;overflow:hidden;
-  background:radial-gradient(ellipse 45% 70% at 30% 45%,#e8b22e22,transparent 70%),linear-gradient(90deg,#0b0a0a 0 62%,#1a0508 100%)}
+.bn{position:relative;width:1600px;overflow:hidden;background:#000}
 .gold{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
 .num{font-family:Jost,sans-serif;font-weight:600}
 /* サーチライト */
 .beam{position:absolute;bottom:-5%;width:620px;height:120%;background:linear-gradient(0deg,#ffd66b30,transparent 85%);clip-path:polygon(46% 100%,54% 100%,100% 0,0 0);transform-origin:50% 100%}
 /* 電球の枠 */
-.sign{position:absolute;border:3px solid #e8b22e99;border-radius:26px;background:radial-gradient(ellipse at 50% 40%,#e8b22e18,transparent 70%)}
+.sign{position:absolute;border:3px solid #e8b22e99;border-radius:26px}
 .sign i{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 8px 3px #ffcf4d99}
 .sign i.off{background:#6b5a35;box-shadow:none}
 /* ランキングのキャプチャ */
@@ -40,43 +39,39 @@ body{font-family:"Noto Sans JP",sans-serif;color:#fff;letter-spacing:.03em}
 
 /* ---- 1600x900 ---- */
 .s900 .bn{height:900px}
-.s900 .sign{left:56px;top:50px;width:900px;height:520px}
-.s900 .txt{position:absolute;left:56px;top:50px;width:900px;text-align:center}
-.s900 .shop{margin-top:44px;font-size:40px}
-.s900 .ttl{margin-top:12px}
-.s900 .ttl .r{font-size:96px}
-.s900 .ttl .s{font-size:250px;margin-top:4px}
-.s900 .date{margin-top:-2px;font-size:62px}
-.s900 .row{position:absolute;left:56px;top:612px;width:900px;display:flex;flex-direction:column;align-items:center;gap:26px}
-.s900 .half{padding:18px 48px;font-size:108px}
-.s900 .half small{font-size:56px}
-.s900 .go{padding:18px 56px;font-size:44px}
-.s900 .cap{left:1020px;top:110px;width:660px}
-.s900 .cap-lb{left:1060px;top:70px;font-size:40px}
+.s900 .sign{left:50px;top:50px;width:780px;height:500px}
+.s900 .txt{position:absolute;left:50px;top:50px;width:780px;text-align:center}
+.s900 .shop{margin-top:42px;font-size:38px}
+.s900 .ttl{margin-top:10px}
+.s900 .ttl .r{font-size:84px}
+.s900 .ttl .s{font-size:218px;margin-top:4px}
+.s900 .date{margin-top:4px;font-size:54px}
+.s900 .row{position:absolute;left:50px;top:590px;width:780px;display:flex;flex-direction:column;align-items:center;gap:28px}
+.s900 .half{padding:18px 48px;font-size:104px}
+.s900 .half small{font-size:54px}
+.s900 .go{padding:18px 48px;font-size:40px}
+.s900 .cap{left:874px;top:56px;width:684px}
 
 /* ---- 1600x311 ---- */
 .s311 .bn{height:311px}
-.s311 .sign{left:30px;top:22px;width:560px;height:267px}
-.s311 .txt{position:absolute;left:30px;top:22px;width:560px;text-align:center}
-.s311 .shop{margin-top:20px;font-size:26px}
+.s311 .sign{left:44px;top:24px;width:560px;height:263px}
+.s311 .txt{position:absolute;left:44px;top:24px;width:560px;text-align:center}
+.s311 .shop{margin-top:22px;font-size:26px}
 .s311 .ttl{margin-top:2px}
 .s311 .ttl .r{font-size:52px}
-.s311 .ttl .s{font-size:124px}
+.s311 .ttl .s{font-size:122px}
 .s311 .date{display:none}
-.s311 .mid{position:absolute;left:630px;top:30px;width:520px;display:flex;flex-direction:column;align-items:center;gap:16px}
-.s311 .half{padding:12px 34px;font-size:74px}
-.s311 .half small{font-size:38px}
-.s311 .date2{font-family:Jost,sans-serif;font-weight:600;color:var(--gold-l);white-space:nowrap;line-height:1;font-size:44px}
-.s311 .go{padding:12px 40px;font-size:30px}
-.s311 .cap{left:1190px;top:54px;width:420px}
-.s311 .cap-lb{display:none}
+.s311 .mid{position:absolute;left:640px;top:0;width:920px;height:311px;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;align-content:center;justify-content:center;column-gap:36px;row-gap:20px}
+.s311 .half{grid-row:1/3;align-self:center;padding:16px 36px;font-size:82px}
+.s311 .half small{font-size:42px}
+.s311 .date2{align-self:end;font-family:Jost,sans-serif;font-weight:600;color:var(--gold-l);white-space:nowrap;line-height:1;font-size:46px}
+.s311 .go{align-self:start;justify-self:center;padding:13px 34px;font-size:29px}
+.s311 .cap{display:none}
 .s900 .date2{display:none}
 </style>
 </head>
 <body>
 <div class="bn">
-  <i class="beam" style="left:-120px;transform:rotate(-16deg)"></i>
-  <i class="beam" style="left:520px;transform:rotate(14deg)"></i>
   <div class="sign" id="sign"></div>
   <div class="txt">
     <p class="shop">家具のソムリエ</p>
