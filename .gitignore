@@ -5,3 +5,4 @@ sp-check.html
 __pycache__/
 banner/rank-cap.png
 banner/cap.html
+dist/
