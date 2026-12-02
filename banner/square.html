@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>家具のソムリエ スーパーSALE 誘導バナー 正方形</title>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@500;600;700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* ユーザー作の1600x900デザインを2000x2000に組み直した版。sh export.sh で kagu-supersale-2000x2000.jpg */
+:root{--red:#e3122d;--g-gold:linear-gradient(180deg,#fff2b8 0%,#f2c64a 30%,#c8901a 55%,#f6d46a 78%,#fff1b0 100%)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:2000px;height:2000px;background:#000;overflow:hidden}
+body{font-family:"Noto Sans JP",sans-serif;color:#fff;position:relative}
+.gold{background:var(--g-gold);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 飾り */
+.deco{position:absolute;inset:0;pointer-events:none}
+.bokeh{position:absolute;border-radius:50%;background:radial-gradient(circle,#f6c95a55,#f6c95a00 70%);filter:blur(4px)}
+.cf{position:absolute;width:18px;height:34px;background:linear-gradient(160deg,#fff3b5,#d9a326 60%,#9a6a0a);border-radius:2px}
+/* タイトル */
+.ttl{position:absolute;left:0;right:0;top:70px;text-align:center;line-height:1;white-space:nowrap}
+.ttl .r{display:block;font-weight:700;font-size:176px;letter-spacing:.01em}
+.ttl .r em{font-family:Jost,sans-serif;font-style:normal;font-weight:600}
+.ttl .s{display:block;font-family:Jost,sans-serif;font-weight:700;font-size:470px;line-height:.86;margin-top:6px;letter-spacing:-.01em}
+.date{position:absolute;left:0;right:0;top:720px;text-align:center;font-family:Jost,sans-serif;font-weight:600;font-size:92px;line-height:1;white-space:nowrap}
+/* 赤い枠 */
+.box{position:absolute;left:90px;width:980px;height:400px;border:8px solid #fff;border-radius:34px;background:var(--red);display:flex;align-items:center;justify-content:center;gap:24px}
+.box .v{writing-mode:vertical-rl;font-weight:900;line-height:1;letter-spacing:.06em}
+.b1{top:880px}
+.b1 .v{font-size:96px}
+.b1 .big{font-weight:900;font-size:250px;line-height:1;letter-spacing:.02em}
+.b2{top:1320px;padding-right:120px}
+.b2 .v{font-size:76px}
+.b2 .num{font-family:Jost,sans-serif;font-weight:700;font-size:330px;line-height:.8}
+.b2 .bai{font-weight:900;font-size:150px;line-height:1;align-self:flex-end;margin-bottom:70px}
+.b2 .note{position:absolute;right:40px;bottom:24px;font-weight:700;font-size:40px}
+.max{position:absolute;left:870px;top:1250px;width:220px;height:220px;border-radius:50%;background:#000;border:8px solid #fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1}
+.max b{font-family:Jost,sans-serif;font-weight:700;font-size:50px;margin-bottom:4px}
+.max span{font-family:Jost,sans-serif;font-weight:700;font-size:92px;white-space:nowrap}
+.max span small{font-family:"Noto Sans JP";font-weight:900;font-size:50px}
+/* ランキング */
+.board{position:absolute;left:1150px;top:880px;width:760px;padding:10px;background:#fff;border-radius:6px}
+.board img{display:block;width:100%}
+/* ボタン */
+.go{position:absolute;left:90px;right:90px;bottom:64px;height:150px;border-radius:26px;background:var(--g-gold);color:#1a1000;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:76px;letter-spacing:.02em;box-shadow:0 0 40px #f2c64a55}
+.go i{font-style:normal;margin-left:14px;font-size:66px}
+</style>
+</head>
+<body>
+<div class="deco" aria-hidden="true">
+  <svg width="2000" height="2000" style="position:absolute;inset:0">
+    <defs>
+      <linearGradient id="rb" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#7a4d08"/><stop offset=".35" stop-color="#f6d46a"/><stop offset=".55" stop-color="#fff3c0"/><stop offset=".75" stop-color="#c8901a"/><stop offset="1" stop-color="#6b4206"/>
+      </linearGradient>
+    </defs>
+    <path d="M-40 250 C 150 120, 300 60, 520 -40 L 560 -40 C 340 80, 190 170, -40 320 Z" fill="url(#rb)"/>
+    <path d="M-40 360 C 120 260, 210 210, 330 120 L 350 140 C 230 240, 130 300, -40 400 Z" fill="url(#rb)" opacity=".7"/>
+    <path d="M2040 1700 C 1880 1800, 1760 1880, 1560 2040 L 1500 2040 C 1720 1860, 1850 1770, 2040 1630 Z" fill="url(#rb)"/>
+    <path d="M2040 1560 C 1920 1640, 1840 1700, 1730 1790 L 1712 1770 C 1820 1680, 1910 1610, 2040 1520 Z" fill="url(#rb)" opacity=".7"/>
+  </svg>
+  <i class="bokeh" style="left:-60px;top:1380px;width:300px;height:300px"></i>
+  <i class="bokeh" style="left:40px;top:1620px;width:160px;height:160px"></i>
+  <i class="bokeh" style="left:1820px;top:80px;width:240px;height:240px"></i>
+  <i class="bokeh" style="left:1880px;top:600px;width:140px;height:140px"></i>
+  <i class="cf" style="left:120px;top:170px;transform:rotate(30deg)"></i>
+  <i class="cf" style="left:250px;top:330px;transform:rotate(-20deg);width:14px;height:26px"></i>
+  <i class="cf" style="left:1020px;top:60px;transform:rotate(-35deg)"></i>
+  <i class="cf" style="left:1880px;top:420px;transform:rotate(50deg);width:14px;height:26px"></i>
+  <i class="cf" style="left:1940px;top:1260px;transform:rotate(20deg)"></i>
+  <i class="cf" style="left:40px;top:760px;transform:rotate(-40deg);width:14px;height:26px"></i>
+</div>
+
+<h1 class="ttl gold"><span class="r"><em>Rakuten</em>スーパー</span><span class="s">SALE</span></h1>
+<p class="date">12/4 20:00-12/11 01:59</p>
+
+<div class="box b1"><span class="v">最大</span><span class="big">半額</span></div>
+<div class="box b2"><span class="v">ポイント</span><span class="num">5</span><span class="bai">倍</span><span class="note">※一部除く</span></div>
+<div class="max"><b>MAX</b><span>10<small>倍</small></span></div>
+
+<div class="board"><img src="rank-cap.png" alt=""></div>
+
+<div class="go">福袋・SALE商品・ランキングも会場でチェック<i>▶</i></div>
+</body>
+</html>

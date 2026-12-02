@@ -13,3 +13,8 @@ done
   --window-size=1600,900 --screenshot="$D/tmp-2000.png" "file:///$D/banner.html?s=900" 2>/dev/null
 python -I -c "from PIL import Image;Image.open(r'$D/tmp-2000.png').convert('RGB').save(r'$D/kagu-supersale-2000x1125.jpg',quality=92)"
 rm -f "$D/tmp-2000.png"
+# 正方形 2000x2000（ユーザー作の横長デザインを正方形に組み直したもの）
+"$C" --headless=new --disable-gpu --hide-scrollbars --force-device-scale-factor=1 --virtual-time-budget=5000 \
+  --window-size=2000,2000 --screenshot="$D/tmp-sq.png" "file:///$D/square.html" 2>/dev/null
+python -I -c "from PIL import Image;Image.open(r'$D/tmp-sq.png').convert('RGB').save(r'$D/kagu-supersale-2000x2000.jpg',quality=92)"
+rm -f "$D/tmp-sq.png"
