@@ -127,6 +127,26 @@ def rank_board():
     return "".join(rows)
 
 
+def coupon600():
+    c = D.COUPON600
+    if c["icon"]:
+        ticket = f'<img class="c6__icon" src="images/{c["icon"]}" alt="期間限定 600円OFFクーポン">'
+    else:
+        ticket = (
+            '<div class="c6__tk"><p class="c6__brand">tower・TOSCA・Rin</p>'
+            '<p class="c6__amt"><b>600</b><span class="c6__u"><i>円OFF</i><i>クーポン</i></span></p></div>'
+        )
+    btn = (f'<a class="c6__btn" href="{c["url"]}">クーポンを獲得する</a>' if c["url"]
+           else '<span class="c6__btn c6__btn--wait">クーポン準備中</span>')
+    return (
+        f'<section class="sec c6" id="coupon600" hidden data-start="{c["start"]}" data-end="{c["end"]}">'
+        '<p class="c6__band">期間限定</p><p class="c6__date">12/4(金)20:00〜12/11(金)1:59</p>'
+        f'{ticket}'
+        '<p class="c6__cond">tower・TOSCA・Rinの<span class="nw">売価601円以上の商品を</span><span class="nw">まとめて4,500円以上</span>ご購入で使える</p>'
+        f'{btn}</section>'
+    )
+
+
 def main():
     tpl = (ROOT / "template.html").read_text(encoding="utf-8")
     nav = "".join(f'<a href="#{c["key"]}">{esc(c["name"])}</a>' for c in D.CATS)
@@ -147,6 +167,7 @@ def main():
         .replace("{{OFF50}}", off(50))
         .replace("{{SHOP}}", D.SHOP)
         .replace("{{TFAL_PAN}}", D.TFAL_PAN)
+        .replace("{{COUPON600}}", coupon600())
         .replace("{{START}}", D.PERIOD["start"])
         .replace("{{END}}", D.PERIOD["end"])
     )

@@ -4,6 +4,14 @@
 SHOP = "https://www.rakuten.co.jp/sommelier/"
 ITEM = "https://item.rakuten.co.jp/sommelier/{}/"
 TFAL_PAN = "https://www.rakuten.co.jp/sommelier/contents/tfal_pan/"
+
+# 期間限定600円OFFクーポン(メーカー規定で 12/4 20:00〜12/11 1:59 以外は表示NG。期間外はJSで非表示)
+COUPON600 = dict(
+    url="",  # クーポン獲得URL(未着。空のあいだはボタンが「クーポン準備中」)
+    icon="",  # ユーザー作成のアイコン画像(images/ に置いてファイル名を入れると、HTMLの券の代わりに表示)
+    start="2026-12-04T20:00:00+09:00",
+    end="2026-12-11T01:59:59+09:00",
+)
 PERIOD = {"start": "2026-12-04T20:00:00+09:00", "end": "2026-12-11T01:59:59+09:00"}
 
 # 超目玉 50%OFF (ref=比較価格, ref_label=比較価格の名称)

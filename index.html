@@ -46,6 +46,24 @@ img{max-width:100%;height:auto;display:block}
 .topbar__link{padding:6px 14px;border:1px solid var(--gold);border-radius:999px;font-weight:500;font-size:14px;color:var(--gold-l);white-space:nowrap;transition:background .2s}
 .topbar__link:hover{background:#e8b22e22}
 
+/* 期間限定600円OFFクーポン(期間中だけ表示) */
+.c6{padding:44px 20px 48px;background:var(--red);border-top:4px solid var(--gold)}
+.c6[hidden]{display:none}
+.c6__band{display:inline-block;padding:6px 26px;border-radius:999px;background:#fff;color:var(--red);font-weight:700;font-size:22px;line-height:1.3;letter-spacing:.1em}
+.c6__date{margin-top:10px;color:#fff;font-family:Jost,"Noto Sans JP",sans-serif;font-weight:600;font-size:min(5.4vw,26px);line-height:1.2;white-space:nowrap}
+.c6__tk{margin:18px auto 0;max-width:500px;padding:20px 16px 18px;border-radius:14px;background:#fff;color:var(--red);border:3px dashed var(--red);outline:6px solid #fff}
+.c6__brand{font-weight:700;font-size:min(6vw,30px);color:#1a1414;letter-spacing:.04em}
+.c6__amt{display:flex;justify-content:center;align-items:center;gap:.06em;margin-top:2px;font-size:min(30vw,150px);line-height:1;white-space:nowrap}
+.c6__amt b{font-family:Jost,sans-serif;font-weight:600;line-height:.8;letter-spacing:-.02em}
+.c6__u{display:flex;flex-direction:column;justify-content:space-between;height:.72em}
+.c6__u i{font-style:normal;font-weight:700;line-height:.9}
+.c6__u i:first-child{font-size:.34em}
+.c6__u i:last-child{font-size:.24em;letter-spacing:.04em}
+.c6__icon{display:block;margin:18px auto 0;width:100%;max-width:520px}
+.c6__cond{margin-top:16px;color:#fff;font-weight:500;font-size:17px;line-height:1.7}
+.c6__btn{display:inline-block;margin-top:16px;padding:16px 40px;border-radius:999px;background:var(--g-gold);color:#2a1d00;font-weight:700;font-size:min(5.6vw,24px);line-height:1.2}
+.c6__btn--wait{background:#fff6;color:#fff;cursor:default}
+
 /* FV */
 .fv{position:relative;padding:40px 20px 48px;text-align:center;overflow:hidden;
   background:radial-gradient(ellipse 70% 45% at 50% 30%,#e8b22e22,transparent 70%),var(--black)}
@@ -342,6 +360,8 @@ img{max-width:100%;height:auto;display:block}
     <p class="fv__cd" data-cd>&nbsp;</p>
   </header>
 
+  <section class="sec c6" id="coupon600" hidden data-start="2026-12-04T20:00:00+09:00" data-end="2026-12-11T01:59:59+09:00"><p class="c6__band">期間限定</p><p class="c6__date">12/4(金)20:00〜12/11(金)1:59</p><div class="c6__tk"><p class="c6__brand">tower・TOSCA・Rin</p><p class="c6__amt"><b>600</b><span class="c6__u"><i>円OFF</i><i>クーポン</i></span></p></div><p class="c6__cond">tower・TOSCA・Rinの<span class="nw">売価601円以上の商品を</span><span class="nw">まとめて4,500円以上</span>ご購入で使える</p><span class="c6__btn c6__btn--wait">クーポン準備中</span></section>
+
   <section class="sec fuku" id="fuku">
     <span class="hd__pill">早い者勝ち</span>
     <h2 class="fuku__t gold">スーパーSALE福袋</h2>
@@ -451,6 +471,13 @@ img{max-width:100%;height:auto;display:block}
     if(!e.isIntersecting)return;io.unobserve(e.target);var b=e.target;b.classList.add("is-wait");setTimeout(function(){pop(b)},900);
   })},{threshold:.6});
   bags.forEach(function(b){io.observe(b)});
+})();
+
+(function(){
+  var s=document.getElementById("coupon600");if(!s)return;
+  var now=Date.now(),a=new Date(s.getAttribute("data-start")).getTime(),b=new Date(s.getAttribute("data-end")).getTime();
+  var force=/[?&]cp=1/.test(location.search);
+  if(force||(now>=a&&now<=b))s.hidden=false;
 })();
 </script>
 </body>
