@@ -140,9 +140,9 @@ def coupon600():
            else '<span class="c6__btn c6__btn--wait">クーポン準備中</span>')
     return (
         f'<section class="sec c6" id="coupon600" hidden data-start="{c["start"]}" data-end="{c["end"]}">'
-        '<p class="c6__band">期間限定</p><p class="c6__date">12/4(金)20:00〜12/11(金)1:59</p>'
+        '<p class="c6__band">期間限定</p><p class="c6__date">12/5(土)20:00〜12/11(金)1:59</p>'
         f'{ticket}'
-        '<p class="c6__cond">tower・TOSCA・Rinの<span class="nw">売価601円以上の商品を</span><span class="nw">まとめて4,500円以上</span>ご購入で使える</p>'
+        '<p class="c6__cond">tower・TOSCA・Rinの<span class="nw">4,500円以上の商品に使える</span></p>'
         f'{btn}</section>'
     )
 
