@@ -8,7 +8,7 @@ TFAL_PAN = "https://www.rakuten.co.jp/sommelier/contents/tfal_pan/"
 # 期間限定600円OFFクーポン(メーカー規定で 12/5 20:00〜12/11 1:59 以外は表示NG。期間外はJSで非表示)
 COUPON600 = dict(
     url="https://coupon.rakuten.co.jp/getCoupon?getkey=RUxRTC1EQjBULTA1UjItUEpZRg--&rt=",  # クーポン獲得URL(未着。空のあいだはボタンが「クーポン準備中」)
-    icon="https://image.rakuten.co.jp/sommelier/cabinet/towercpn1205_sp.jpg",  # ユーザー作成のアイコン画像(images/ に置いてファイル名を入れると、HTMLの券の代わりに表示)
+    icon="towercpn1205.jpg",  # ユーザー作の画像(元ファイル=600off.jpg)  # ユーザー作成のアイコン画像(images/ に置いてファイル名を入れると、HTMLの券の代わりに表示)
     start="2026-12-05T20:00:00+09:00",
     end="2026-12-11T01:59:59+09:00",
 )
