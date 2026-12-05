@@ -59,7 +59,10 @@ img{max-width:100%;height:auto;display:block}
 .c6__u i{font-style:normal;font-weight:700;line-height:.9}
 .c6__u i:first-child{font-size:.34em}
 .c6__u i:last-child{font-size:.24em;letter-spacing:.04em}
-.c6__icon{display:block;margin:18px auto 0;width:100%;max-width:520px}
+.c6:has(.c6__icon){padding:24px 6px;background:#000;border-top:1px solid var(--line)}
+.c6__link{display:block;transition:opacity .2s}
+.c6__link:hover{opacity:.85}
+.c6__icon{display:block;margin:0 auto;width:100%;height:auto}
 .c6__cond{margin-top:16px;color:#fff;font-weight:500;font-size:17px;line-height:1.7}
 .c6__btn{display:inline-block;margin-top:16px;padding:16px 40px;border-radius:999px;background:var(--g-gold);color:#2a1d00;font-weight:700;font-size:min(5.6vw,24px);line-height:1.2}
 .c6__btn--wait{background:#fff6;color:#fff;cursor:default}
@@ -360,7 +363,7 @@ img{max-width:100%;height:auto;display:block}
     <p class="fv__cd" data-cd>&nbsp;</p>
   </header>
 
-  <section class="sec c6" id="coupon600" hidden data-start="2026-12-05T20:00:00+09:00" data-end="2026-12-11T01:59:59+09:00"><p class="c6__band">期間限定</p><p class="c6__date">12/5(土)20:00〜12/11(金)1:59</p><div class="c6__tk"><p class="c6__brand">tower・TOSCA・Rin</p><p class="c6__amt"><b>600</b><span class="c6__u"><i>円OFF</i><i>クーポン</i></span></p></div><p class="c6__cond">tower・TOSCA・Rinの<span class="nw">4,500円以上の商品に使える</span></p><a class="c6__btn" href="https://coupon.rakuten.co.jp/getCoupon?getkey=RUxRTC1EQjBULTA1UjItUEpZRg--&rt=">クーポンを獲得する</a></section>
+  <section class="sec c6" id="coupon600" hidden data-start="2026-12-05T20:00:00+09:00" data-end="2026-12-11T01:59:59+09:00"><a class="c6__link" href="https://coupon.rakuten.co.jp/getCoupon?getkey=RUxRTC1EQjBULTA1UjItUEpZRg--&rt="><img class="c6__icon" src="https://image.rakuten.co.jp/sommelier/cabinet/towercpn1205_sp.jpg" alt="期間限定 600円OFFクーポン 4,500円以上のtower・tosca・RINで使える 12月5日(土)20:00〜12月11日(金)1:59" width="1440" height="280"></a></section>
 
   <section class="sec fuku" id="fuku">
     <span class="hd__pill">早い者勝ち</span>

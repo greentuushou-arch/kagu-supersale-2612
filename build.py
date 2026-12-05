@@ -128,19 +128,22 @@ def rank_board():
 
 
 def coupon600():
+    """期間限定600円OFFクーポン。アイコン画像があれば画像だけ(画像全体がクーポンへのリンク)"""
     c = D.COUPON600
+    head = f'<section class="sec c6" id="coupon600" hidden data-start="{c["start"]}" data-end="{c["end"]}">'
     if c["icon"]:
-        ticket = f'<img class="c6__icon" src="images/{c["icon"]}" alt="期間限定 600円OFFクーポン">'
-    else:
-        ticket = (
-            '<div class="c6__tk"><p class="c6__brand">tower・TOSCA・Rin</p>'
-            '<p class="c6__amt"><b>600</b><span class="c6__u"><i>円OFF</i><i>クーポン</i></span></p></div>'
-        )
+        src = c["icon"] if c["icon"].startswith("http") else f'images/{c["icon"]}'
+        img = f'<img class="c6__icon" src="{src}" alt="期間限定 600円OFFクーポン 4,500円以上のtower・tosca・RINで使える 12月5日(土)20:00〜12月11日(金)1:59" width="1440" height="280">'
+        body = f'<a class="c6__link" href="{c["url"]}">{img}</a>' if c["url"] else img
+        return f'{head}{body}</section>'
+    ticket = (
+        '<div class="c6__tk"><p class="c6__brand">tower・TOSCA・Rin</p>'
+        '<p class="c6__amt"><b>600</b><span class="c6__u"><i>円OFF</i><i>クーポン</i></span></p></div>'
+    )
     btn = (f'<a class="c6__btn" href="{c["url"]}">クーポンを獲得する</a>' if c["url"]
            else '<span class="c6__btn c6__btn--wait">クーポン準備中</span>')
     return (
-        f'<section class="sec c6" id="coupon600" hidden data-start="{c["start"]}" data-end="{c["end"]}">'
-        '<p class="c6__band">期間限定</p><p class="c6__date">12/5(土)20:00〜12/11(金)1:59</p>'
+        f'{head}<p class="c6__band">期間限定</p><p class="c6__date">12/5(土)20:00〜12/11(金)1:59</p>'
         f'{ticket}'
         '<p class="c6__cond">tower・TOSCA・Rinの<span class="nw">4,500円以上の商品に使える</span></p>'
         f'{btn}</section>'
